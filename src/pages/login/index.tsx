@@ -3,8 +3,17 @@ import { Button, Center, Flex, Input, Text } from "@chakra-ui/react";
 import logo from "../../../public/images/logo.svg";
 import Image from "next/image";
 import Link from "next/link";
+import { use, useContext, useState } from "react";
+import { AuthContext } from "@/context/AuthContext";
 
 export default function Login() {
+  const { signIn } = useContext(AuthContext);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  async function handleLogin() {
+    await signIn({ email, password });
+  }
   return (
     <>
       <Head>
@@ -37,6 +46,8 @@ export default function Login() {
             _placeholder={{ color: "barber.100" }}
             variant={"outline"}
             size={"lg"}
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
           />
           <Input
             placeholder="Digite sua senha"
@@ -47,6 +58,8 @@ export default function Login() {
             _placeholder={{ color: "barber.100" }}
             variant={"outline"}
             size={"lg"}
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
           <Center>
             <Button
@@ -56,6 +69,7 @@ export default function Login() {
               size={"lg"}
               width="100%"
               mb={6}
+              onClick={handleLogin}
             >
               Entrar
             </Button>
